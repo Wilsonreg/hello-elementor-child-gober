@@ -1,0 +1,544 @@
+/* ==========================================================================
+   HEADER INSTITUCIONAL — Hello Elementor Child
+   ==========================================================================
+   Diseño según docs/design-reference.md y JSON de encabezado institucional:
+     - Top bar GOV.CO:    #3561ab (azul institucional) — solo logo a la izquierda
+     - Menú color:        #0b5640 (verde institucional) — spec 3.2
+     - Menú hover/active: #26ffb5 (verde menta) — spec 3.2
+     - Buscador borde:    #ced4da — spec 3.2
+     - Tipografía menú:   Poppins 13.5px / 600 — spec 3.2
+   ========================================================================== */
+
+/* ==========================================================================
+   1. TOP BAR GOV.CO  (spec 3.1)
+   ========================================================================== */
+
+.govco-topbar {
+	background-color: #3561ab;
+	color: #ffffff;
+	font-family: 'Open Sans', system-ui, -apple-system, sans-serif;
+	font-size: 13px;
+	padding-top: 3px;
+	padding-bottom: 3px;
+	min-height: auto;
+	position: relative;
+	z-index: 1001;
+}
+
+.govco-topbar__inner {
+	width: 100%;
+	max-width: 1440px;                    /* consistencia con el inner principal */
+	margin: 0 auto;
+	padding: 0 1.5rem;
+	display: flex;
+	align-items: center;
+	justify-content: flex-start;          /* logo alineado a la izquierda */
+	gap: 1rem;
+	min-height: 32px;
+	box-sizing: border-box;
+}
+
+.govco-topbar__brand {
+	display: flex;
+	align-items: center;
+	flex-shrink: 0;
+}
+
+.govco-topbar__logo-link {
+	display: inline-flex;
+	align-items: center;
+	text-decoration: none;
+	color: inherit;
+}
+
+.govco-topbar__logo {
+	display: block;
+	height: 22px;
+	width: auto;
+}
+
+/* ==========================================================================
+   2. MAIN NAVBAR  (spec 3.2)
+   Una sola línea horizontal full-width: [Escudo] [Menú] [Buscador]
+   ========================================================================== */
+
+.institutional-header {
+	background-color: #ffffff;
+	border-bottom: 1px solid #e5e7eb;
+	position: relative;                   /* sin sticky */
+	z-index: 1000;
+}
+
+.institutional-header__inner {
+	width: 100%;
+	max-width: 1440px;                    /* contenedor centrado */
+	margin: 0 auto;
+	padding: 12px 1.5rem;
+	display: flex;
+	align-items: center;                  /* centrado vertical */
+	justify-content: center;              /* centrar escudo+menú+buscador como bloque */
+	gap: 0.5rem;
+	min-height: 84px;
+	box-sizing: border-box;
+}
+
+/* --- Branding (solo escudo) --- */
+
+.institutional-header__branding {
+	flex: 0 0 auto;
+}
+
+.institutional-header__logo {
+	display: inline-flex;
+	align-items: center;
+	text-decoration: none;
+	color: inherit;
+	line-height: 1;
+}
+
+.institutional-header__shield {
+	display: block;
+	max-height: 70px;
+	width: auto;
+	height: auto;
+}
+
+/* --- Buscador --- */
+
+.institutional-header__actions {
+	flex: 0 0 auto;
+	display: flex;
+	align-items: center;
+}
+
+.institutional-header__search {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+}
+
+.institutional-header__search-input {
+	font-family: 'Poppins', sans-serif;
+	font-size: 13.5px;
+	color: #1f2937;
+	background-color: #ffffff;
+	border: 1px solid #ced4da;            /* spec 3.2 */
+	border-radius: 20px;                  /* spec 3.2: ovalada */
+	padding: 7px 36px 7px 14px;
+	width: 200px;
+	outline: none;
+	transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.institutional-header__search-input::placeholder {
+	color: #6b7280;
+}
+
+.institutional-header__search-input:hover,
+.institutional-header__search-input:focus {
+	border-color: #018d38;
+	box-shadow: 0 0 0 3px rgba(1, 141, 56, 0.12);
+}
+
+.institutional-header__search-submit {
+	position: absolute;
+	right: 4px;
+	top: 50%;
+	transform: translateY(-50%);
+	width: 28px;
+	height: 28px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	background: transparent;
+	border: none;
+	color: #0b5640;
+	cursor: pointer;
+	padding: 0;
+	border-radius: 50%;
+	transition: background-color 0.2s ease;
+}
+
+.institutional-header__search-submit:hover,
+.institutional-header__search-submit:focus-visible {
+	background-color: #f5f7fa;
+	outline: none;
+}
+
+.institutional-header__search-submit svg {
+	width: 16px;
+	height: 16px;
+}
+
+/* --- Navegación principal (full-width, nowrap) --- */
+
+.institutional-header__nav {
+	flex: 0 1 auto;                       /* tamaño natural del contenido (no llenar) */
+	min-width: 0;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	position: relative;
+}
+
+.institutional-header__menu {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-wrap: nowrap;
+	align-items: center;
+	justify-content: center;                  /* agrupar píldoras en el centro */
+	gap: 4px;                                  /* juntitas */
+	width: auto;                               /* tamaño natural del contenido */
+	max-width: 100%;
+}
+
+.institutional-header__menu-item {
+	position: relative;
+	margin: 0;
+	padding: 0;
+	flex: 0 0 auto;                       /* tamaño natural (no crecer, no encoger) */
+	min-width: 0;
+	overflow: visible;
+	text-align: center;
+}
+
+.institutional-header__menu .institutional-header__link {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 5px;
+	width: auto;                          /* pill de tamaño natural (centrado en columna) */
+	max-width: 100%;                      /* pero no más ancho que la columna */
+	min-width: 0;
+	font-family: 'Poppins', sans-serif;
+	font-size: 13.5px;
+	font-weight: 600;
+	color: #0b5640;                       /* FIX espec.: gana sobre .elementor-kit-6 a (0,2,0 > 0,1,1) */
+	text-decoration: none;
+	padding: 8px 12px;
+	border-radius: 50px;
+	transition: background-color 0.2s ease, color 0.2s ease;
+	white-space: nowrap;
+	line-height: 1.2;
+}
+
+.institutional-header__menu .institutional-header__link:hover,
+.institutional-header__menu .institutional-header__link:focus-visible {
+	background-color: #26ffb5;
+	color: #0b5640;
+	text-decoration: none;
+	outline: none;
+}
+
+.institutional-header__menu .institutional-header__menu-item.current-menu-item > .institutional-header__link,
+.institutional-header__menu .institutional-header__menu-item.current-menu-ancestor > .institutional-header__link {
+	background-color: #26ffb5;
+	color: #0b5640;
+}
+
+/* Chevron vía ::after */
+.institutional-header__menu-item.has-dropdown > .institutional-header__link::after,
+.institutional-header__menu-item.menu-item-has-children > .institutional-header__link::after {
+	content: "";
+	display: inline-block;
+	width: 7px;
+	height: 7px;
+	border-right: 2px solid currentColor;
+	border-bottom: 2px solid currentColor;
+	transform: translateY(-2px) rotate(45deg);
+	margin-left: 3px;
+	transition: transform 0.2s ease;
+}
+
+.institutional-header__menu-item.has-dropdown:hover > .institutional-header__link::after,
+.institutional-header__menu-item.has-dropdown:focus-within > .institutional-header__link::after,
+.institutional-header__menu-item.menu-item-has-children:hover > .institutional-header__link::after,
+.institutional-header__menu-item.menu-item-has-children:focus-within > .institutional-header__link::after {
+	transform: translateY(1px) rotate(225deg);
+}
+
+/* Submenús */
+.sub-menu,
+.institutional-header__sub-menu {
+	list-style: none;
+	margin: 0;
+	padding: 8px 0;
+	min-width: 220px;
+	max-width: 320px;                     /* FIX: limitar desplegables anchos */
+	background-color: #ffffff;
+	border: 1px solid #e5e7eb;
+	border-radius: 8px;
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+	position: absolute;
+	top: 100%;
+	left: 50%;
+	transform: translateX(-50%);
+	display: none;
+	z-index: 10;
+}
+
+.institutional-header__menu-item.has-dropdown:hover > .sub-menu,
+.institutional-header__menu-item.has-dropdown:focus-within > .sub-menu,
+.institutional-header__menu-item.has-dropdown:hover > .institutional-header__sub-menu,
+.institutional-header__menu-item.has-dropdown:focus-within > .institutional-header__sub-menu,
+.institutional-header__menu-item.menu-item-has-children:hover > .sub-menu,
+.institutional-header__menu-item.menu-item-has-children:focus-within > .sub-menu {
+	display: block;
+}
+
+.sub-menu .institutional-header__link,
+.institutional-header__sub-menu .institutional-header__link {
+	width: 100%;
+	border-radius: 0;
+	padding: 8px 16px;
+	font-size: 13px;
+	white-space: normal;                  /* permitir wrap dentro del max-width */
+	overflow-wrap: break-word;            /* romper palabras largas */
+}
+
+.sub-menu .institutional-header__link:hover,
+.institutional-header__sub-menu .institutional-header__link:hover {
+	background-color: #f5f7fa;
+}
+
+
+/* ==========================================================================
+   2.5  HAMBURGUESA + PANEL MÓVIL  (oculto en desktop)
+   ========================================================================== */
+
+.institutional-header__menu-toggle {
+	display: none;                         /* oculto en desktop */
+	background: transparent;
+	border: 1px solid #0b5640;
+	border-radius: 8px;
+	padding: 0;
+	cursor: pointer;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	gap: 5px;
+	width: 42px;
+	height: 42px;
+	flex: 0 0 auto;
+	transition: background-color 0.2s ease;
+}
+
+.institutional-header__menu-toggle:hover,
+.institutional-header__menu-toggle:focus-visible {
+	background-color: #f5f7fa;
+	outline: none;
+}
+
+.institutional-header__menu-toggle-bar {
+	display: block;
+	width: 22px;
+	height: 2px;
+	background-color: #0b5640;
+	border-radius: 2px;
+	transition: transform 0.25s ease, opacity 0.2s ease;
+	transform-origin: center;
+}
+
+.institutional-header__nav.is-open .institutional-header__menu-toggle-bar:nth-child(1) {
+	transform: translateY(7px) rotate(45deg);
+}
+
+.institutional-header__nav.is-open .institutional-header__menu-toggle-bar:nth-child(2) {
+	opacity: 0;
+}
+
+.institutional-header__nav.is-open .institutional-header__menu-toggle-bar:nth-child(3) {
+	transform: translateY(-7px) rotate(-45deg);
+}
+
+.institutional-header__menu-panel {
+	display: contents;                     /* en desktop: transparente, no afecta layout */
+}
+
+/* Bloquear scroll del body cuando el panel está abierto */
+body.menu-open {
+	overflow: hidden;
+}
+
+/* ==========================================================================
+   3. RESPONSIVE
+   ========================================================================== */
+
+@media (max-width: 1100px) {
+	.institutional-header__search-input {
+		width: 170px;
+	}
+
+	.institutional-header__link {
+		padding: 6px 10px;
+		font-size: 12.5px;
+	}
+
+	.institutional-header__menu {
+		gap: 2px;                          /* tablet: juntitas */
+	}
+}
+
+@media (max-width: 960px) {
+	.institutional-header__inner {
+		gap: 0.5rem;
+	}
+
+	.institutional-header__shield {
+		max-height: 60px;
+	}
+
+	.institutional-header__link {
+		padding: 5px 8px;
+		font-size: 12px;
+	}
+}
+
+
+
+
+@media (max-width: 900px) {
+	/* === Header móvil: escudo | buscador | hamburguesa === */
+	.govco-topbar__inner {
+		padding: 0 1rem;
+	}
+
+	.institutional-header__inner {
+		padding: 10px 1rem;
+		gap: 0.5rem;
+		min-height: 64px;
+		flex-wrap: nowrap;
+	}
+
+	.institutional-header__shield {
+		max-height: 50px;
+	}
+
+	.institutional-header__search-input {
+		width: 0;
+		min-width: 0;
+		padding: 7px 36px 7px 14px;
+		font-size: 13.5px;
+		border-color: transparent;
+		cursor: pointer;
+		transition: width 0.3s ease, padding 0.3s ease, border-color 0.2s ease;
+	}
+
+	.institutional-header__search-input:focus,
+	.institutional-header__search-input:not(:placeholder-shown) {
+		width: 180px;
+		border-color: #ced4da;
+		cursor: text;
+	}
+
+	.institutional-header__search-submit {
+		width: 32px;
+		height: 32px;
+	}
+
+	/* Mostrar hamburguesa */
+	.institutional-header__menu-toggle {
+		display: flex;
+	}
+
+	/* Nav: ya no flex-grow, contiene toggle + panel */
+	.institutional-header__nav {
+		flex: 0 0 auto;
+		justify-content: flex-end;
+	}
+
+	/* Panel móvil: overlay full-screen desde la izquierda */
+	.institutional-header__menu-panel {
+		display: block;
+		position: fixed;
+		top: 0;
+		left: 0;
+		right: 0;
+		bottom: 0;
+		background-color: #ffffff;
+		z-index: 9998;
+		padding: 80px 1.5rem 2rem;
+		overflow-y: auto;
+		-webkit-overflow-scrolling: touch;
+		transform: translateX(-100%);
+		transition: transform 0.3s ease;
+	}
+
+	.institutional-header__nav.is-open .institutional-header__menu-panel {
+		transform: translateX(0);
+		box-shadow: 4px 0 20px rgba(0, 0, 0, 0.15);
+	}
+
+	/* Menú en columna vertical dentro del panel */
+	.institutional-header__nav .institutional-header__menu {
+		flex-direction: column;
+		align-items: stretch;
+		justify-content: flex-start;
+		gap: 2px;
+		width: 100%;
+	}
+
+	.institutional-header__nav .institutional-header__menu-item {
+		width: 100%;
+	}
+
+	.institutional-header__nav .institutional-header__link {
+		justify-content: flex-start;
+		text-align: left;
+		color: #0b5640;                   /* FIX: defensa contra override del Elementor Kit */
+		padding: 14px 16px;
+		font-size: 15px;
+		border-radius: 8px;
+		gap: 8px;
+		width: 100%;
+		max-width: 100%;
+	}
+
+	/* Submenús inline (siempre visibles, indentados) */
+	.institutional-header__nav .institutional-header__sub-menu {
+		position: static;
+		transform: none;
+		box-shadow: none;
+		border: none;
+		max-width: none;
+		min-width: 0;
+		padding: 4px 0 4px 16px;
+		margin: 0 0 4px 0;
+		background-color: #f5f7fa;
+		border-radius: 8px;
+		display: block;
+	}
+
+	.institutional-header__nav .institutional-header__sub-menu .institutional-header__link {
+		padding: 10px 14px;
+		font-size: 14px;
+		font-weight: 500;
+		border-radius: 6px;
+	}
+
+	.institutional-header__nav .institutional-header__sub-menu .institutional-header__link:hover {
+		background-color: #e5e7eb;
+	}
+}
+
+@media (max-width: 540px) {
+	.govco-topbar__logo {
+		height: 18px;
+	}
+
+	.institutional-header__shield {
+		max-height: 42px;
+	}
+
+	.institutional-header__search-input:focus,
+	.institutional-header__search-input:not(:placeholder-shown) {
+		width: 140px;
+	}
+
+	.institutional-header__nav .institutional-header__link {
+		padding: 12px 14px;
+		font-size: 14px;
+	}
+}

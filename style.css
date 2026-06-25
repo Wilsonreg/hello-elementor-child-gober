@@ -1,0 +1,408 @@
+/*
+	Theme Name: Hello Elementor Child
+	Theme URI: https://dssa.gov.co/
+	Description: Child theme de Hello Elementor para DSSA con reglas personalizadas de header, footer y elementos del sitio.
+	Author: DSSA
+	Author URI: https://dssa.gov.co/
+	Template: hello-elementor
+	Version: 1.0.0
+	Requires at least: 6.0
+	Tested up to: 6.8
+	Requires PHP: 7.4
+	License: GNU General Public License v3 or later.
+	License URI: https://www.gnu.org/licenses/gpl-3.0.html
+	Text Domain: hello-elementor-child
+*/
+
+/* ==========================================================================
+   1. VARIABLES / DESIGN TOKENS
+   ==========================================================================
+   Tokens basados en el Manual de Identidad Visual de la Gobernación
+   de Antioquia y la plantilla institucional. Se mantienen los nombres
+   semánticos (--hec-color-primary, etc.) además de los nombres
+   institucionales para permitir referencias flexibles.
+   ========================================================================== */
+
+:root {
+	/* Colores primarios institucionales */
+	--hec-verde-institucional: #0b5640;
+	--hec-verde-brillante:    #018d38;
+	--hec-verde-menta:        #26ffb5;
+	--hec-azul-govco:         #3561ab;
+	--hec-blanco:             #ffffff;
+
+	/* Colores secundarios / categorías */
+	--hec-azul-claro:  #8FCAF0;
+	--hec-naranja:     #f28e18;
+	--hec-morado:      #8b4a97;
+	--hec-dorado:      #B0942B;
+	--hec-verde-limon: #8bc542;
+
+	/* Alias semánticos reutilizables en componentes */
+	--hec-color-primary:    var(--hec-verde-institucional);
+	--hec-color-secondary:  var(--hec-verde-brillante);
+	--hec-color-accent:     var(--hec-verde-menta);
+	--hec-color-topbar:     var(--hec-azul-govco);
+	--hec-color-text:       #1f2937;
+	--hec-color-muted:      #6b7280;
+	--hec-color-bg:         var(--hec-blanco);
+	--hec-color-bg-alt:     #f5f7fa;
+	--hec-color-border:     #e5e7eb;
+
+	/* Tipografía institucional */
+	--hec-font-base:    'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+	--hec-font-title:   'Poppins', var(--hec-font-base);
+	--hec-font-doc:     Arial, Helvetica, sans-serif;
+	--hec-font-brand:   'Swiss 721 BT', 'Poppins', sans-serif;
+
+	/* Pesos Poppins disponibles (per spec 2) */
+	--hec-fw-regular:   400;
+	--hec-fw-medium:    500;
+	--hec-fw-semibold:  600;
+	--hec-fw-bold:      700;
+	--hec-fw-extrabold: 800;
+	--hec-fw-black:     900;
+
+	/* Espaciados */
+	--hec-space-xs: 0.5rem;
+	--hec-space-sm: 1rem;
+	--hec-space-md: 1.5rem;
+	--hec-space-lg: 2.5rem;
+	--hec-space-xl: 4rem;
+
+	/* Radios y sombras */
+	--hec-radius-sm:      4px;
+	--hec-radius-md:      8px;
+	--hec-radius-lg:      16px;
+	--hec-radius-capsule: 30px;
+	--hec-radius-pill:    50px;
+	--hec-shadow-sm:      0 1px 2px rgba(0, 0, 0, 0.06);
+	--hec-shadow-md:      0 4px 12px rgba(0, 0, 0, 0.08);
+
+	/* Curva institucional (truncado asimétrico, spec 5.1) */
+	--hec-corner-curve: 0 0 50px 0;
+}
+
+/* ==========================================================================
+   2. BASE GLOBAL
+   ==========================================================================
+   Tipografía, color de texto y fondo principal para todo el sitio.
+   ========================================================================== */
+
+html {
+	-webkit-text-size-adjust: 100%;
+}
+
+body {
+	font-family: var(--hec-font-base);
+	font-weight: var(--hec-fw-regular);
+	color: var(--hec-color-text);
+	background-color: var(--hec-color-bg);
+	line-height: 1.6;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+/* Cuerpos de texto largos, comunicados y tablas (spec 2: Arial de soporte) */
+body.doc,
+.entry-content.long-form,
+table.normativa-grid,
+.large-text {
+	font-family: var(--hec-font-doc);
+}
+
+/* Encabezados con tipografía y color institucional */
+h1, h2, h3, h4, h5, h6 {
+	font-family: var(--hec-font-title);
+	color: var(--hec-color-primary);
+	font-weight: var(--hec-fw-bold);
+	line-height: 1.25;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 { font-size: 2.5rem;  font-weight: var(--hec-fw-extrabold); }
+h2 { font-size: 2rem;    font-weight: var(--hec-fw-bold); }
+h3 { font-size: 1.5rem;  font-weight: var(--hec-fw-bold); }
+h4 { font-size: 1.25rem; font-weight: var(--hec-fw-semibold); }
+h5 { font-size: 1.125rem;font-weight: var(--hec-fw-semibold); }
+h6 { font-size: 1rem;    font-weight: var(--hec-fw-medium); }
+
+/* Títulos institucionales como barras (spec 5.5).
+   La clase .no-estilo desactiva la transformación. */
+h2:not(.no-estilo),
+h3:not(.no-estilo),
+h4:not(.no-estilo),
+h5:not(.no-estilo) {
+	background-color: var(--hec-color-primary);
+	color: var(--hec-blanco);
+	padding: 12px 25px;
+	border-radius: var(--hec-radius-pill);
+	display: block;
+	width: 100%;
+	box-sizing: border-box;
+}
+
+h1:not(.no-estilo) {
+	color: var(--hec-color-primary);
+}
+
+/* Enlaces */
+a {
+	color: var(--hec-color-secondary);
+	transition: color 0.2s ease;
+	text-decoration: none;
+}
+
+a:hover,
+a:focus {
+	color: var(--hec-color-primary);
+	text-decoration: underline;
+}
+
+/* Párrafos y texto base */
+p {
+	margin-top: 0;
+	margin-bottom: 1rem;
+}
+
+small,
+.text-small {
+	font-size: 0.875rem;
+}
+
+/* ==========================================================================
+   3. UTILIDADES DE COLOR Y FONDO
+   ==========================================================================
+   Clases auxiliares para aplicar tokens de color de forma directa.
+   ========================================================================== */
+
+.hec-bg-primary    { background-color: var(--hec-color-primary);    color: var(--hec-blanco); }
+.hec-bg-secondary  { background-color: var(--hec-color-secondary);  color: var(--hec-blanco); }
+.hec-bg-topbar     { background-color: var(--hec-color-topbar);     color: var(--hec-blanco); }
+.hec-bg-alt        { background-color: var(--hec-color-bg-alt); }
+.hec-bg-white      { background-color: var(--hec-blanco); }
+
+.hec-text-primary   { color: var(--hec-color-primary); }
+.hec-text-secondary { color: var(--hec-color-secondary); }
+.hec-text-accent    { color: var(--hec-color-accent); }
+.hec-text-muted     { color: var(--hec-color-muted); }
+.hec-text-white     { color: var(--hec-blanco); }
+
+/* ==========================================================================
+   4. UTILIDADES VISUALES
+   ==========================================================================
+   Curva institucional (spec 5.1) y otras formas base reutilizables.
+   ========================================================================== */
+
+/* Curva asimétrica esquina inferior derecha */
+.borde-curvo-inferior-derecho {
+	border-radius: var(--hec-corner-curve);
+	overflow: hidden;
+}
+
+/* Variación extrema para perfiles de gabinete (spec 5.1) */
+.gab-ant-media {
+	border-bottom-right-radius: 100px;
+	overflow: hidden;
+}
+
+.hec-rounded    { border-radius: var(--hec-radius-lg); }
+.hec-capsule    { border-radius: var(--hec-radius-capsule); }
+.hec-pill       { border-radius: var(--hec-radius-pill); }
+.hec-shadow     { box-shadow: var(--hec-shadow-md); }
+
+/* ==========================================================================
+   5. HEADER
+   ==========================================================================
+   Estilos del header. Se definirá a profundidad cuando trabajemos
+   este componente (ver spec sección 3).
+   ========================================================================== */
+
+.site-header,
+.elementor-location-header {
+	background-color: var(--hec-blanco);
+}
+
+/* ==========================================================================
+   6. FOOTER
+   ==========================================================================
+   Estilos del footer. Se definirá a profundidad cuando trabajemos
+   este componente (ver spec sección 4).
+   ========================================================================== */
+
+.site-footer,
+.elementor-location-footer {
+	background-color: var(--hec-blanco);
+}
+
+/* Barra inferior institucional "infinita" (spec 4.2) */
+.govco-bottom-bar {
+	background-color: var(--hec-azul-govco);
+	color: var(--hec-blanco);
+	box-shadow: 0 0 0 100vmax var(--hec-azul-govco);
+	clip-path: inset(0 -100vmax);
+}
+
+/* ==========================================================================
+   7. COMPONENTES GENERALES
+   ==========================================================================
+   Estilos compartidos por widgets y bloques del sitio. Componentes
+   específicos (acordeones, módulos laterales) se agregarán en sus
+   propias secciones cuando los abordemos.
+   ========================================================================== */
+
+/* Botón institucional .btn-noticia-antioquia (spec 5.2):
+   fondo verde institucional + texto verde menta; en hover invierte. */
+.btn-noticia-antioquia,
+.elementor-button,
+button.hec-btn,
+input[type="submit"].hec-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.5rem;
+	background-color: var(--hec-color-primary);
+	color: var(--hec-color-accent);
+	font-family: var(--hec-font-title);
+	font-weight: var(--hec-fw-semibold);
+	font-size: 0.95rem;
+	padding: 0.75rem 1.5rem;
+	border: none;
+	border-radius: var(--hec-radius-sm);
+	text-decoration: none;
+	cursor: pointer;
+	transition: all 0.3s ease-in-out;
+}
+
+.btn-noticia-antioquia:hover,
+.btn-noticia-antioquia:focus,
+.elementor-button:hover,
+button.hec-btn:hover,
+input[type="submit"].hec-btn:hover {
+	background-color: var(--hec-color-accent);
+	color: var(--hec-color-primary);
+	text-decoration: none;
+}
+
+/* Tarjetas / contenedores de widgets */
+.elementor-widget-wrap,
+.card {
+	background-color: var(--hec-color-bg);
+	border: 1px solid var(--hec-color-border);
+	border-radius: var(--hec-radius-md);
+}
+
+/* Imágenes dentro del contenido */
+.elementor-widget-image img,
+.entry-content img {
+	max-width: 100%;
+	height: auto;
+	border-radius: var(--hec-radius-sm);
+}
+
+/* Tablas administrativas con tipografía de soporte */
+table {
+	font-family: var(--hec-font-doc);
+	border-collapse: collapse;
+	width: 100%;
+}
+
+table th,
+table td {
+	padding: 0.75rem 1rem;
+	border-bottom: 1px solid var(--hec-color-border);
+	text-align: left;
+}
+
+table thead th {
+	background-color: var(--hec-color-primary);
+	color: var(--hec-blanco);
+	font-family: var(--hec-font-title);
+	font-weight: var(--hec-fw-semibold);
+}
+
+/* ==========================================================================
+   8. RESPONSIVE
+   ==========================================================================
+   Breakpoints estándar. Ajustes específicos por componente se agregarán
+   dentro de cada bloque cuando los abordemos.
+   ========================================================================== */
+
+@media (max-width: 1024px) {
+	h1 { font-size: 2rem; }
+	h2 { font-size: 1.625rem; }
+}
+
+@media (max-width: 768px) {
+	body { font-size: 0.95rem; }
+	h1 { font-size: 1.75rem; }
+	h2 { font-size: 1.5rem; }
+	h3 { font-size: 1.25rem; }
+
+	table th,
+	table td {
+		padding: 0.5rem 0.75rem;
+	}
+}
+
+@media (max-width: 480px) {
+	h1 { font-size: 1.5rem; }
+	h2 { font-size: 1.25rem; }
+}
+
+/* ==========================================================================
+   9. OVERRIDES DEL ELEMENTOR KIT
+   ==========================================================================
+   El "Kit" por defecto de Elementor define tipografía y colores en el
+   selector .elementor-kit-{ID} y se carga DESPUÉS de esta hoja, por lo
+   que sus valores ganan por orden de carga aunque declaremos reglas
+   equivalentes.
+
+   Para superarlo sin usar !important, duplicamos la clase
+   (.elementor-kit-X.elementor-kit-X) y reasignamos los CSS variables
+   globales de Elementor a nuestros tokens institucionales.
+
+   IMPORTANTE: si se crea/reemplaza el Kit, el ID cambia. Verifica el
+   ID actual en Elementor > Site Settings > "Kit por defecto" (URL del
+   post) y actualiza el número 6 si es necesario.
+   ========================================================================== */
+
+.elementor-kit-6.elementor-kit-6 {
+	font-family: var(--hec-font-base);
+
+	/* Tipografía institucional propagada a widgets Elementor */
+	--e-global-typography-primary-font-family:   'Poppins', sans-serif;
+	--e-global-typography-secondary-font-family: 'Poppins', sans-serif;
+	--e-global-typography-text-font-family:      'Poppins', sans-serif;
+	--e-global-typography-accent-font-family:    'Poppins', sans-serif;
+	--e-global-typography-primary-font-weight:   var(--hec-fw-semibold);
+	--e-global-typography-text-font-weight:      var(--hec-fw-regular);
+
+	/* Colores institucionales sincronizados con los tokens del Kit */
+	--e-global-color-primary:   var(--hec-color-primary);
+	--e-global-color-secondary: var(--hec-color-secondary);
+	--e-global-color-text:      var(--hec-color-text);
+	--e-global-color-accent:    var(--hec-color-accent);
+}
+
+/* Asegurar que todos los widgets hereden Poppins (algunos templates
+   aplican font-family explícito en selectores internos). */
+.elementor-widget,
+.elementor-widget .elementor-widget-container,
+.elementor-widget .elementor-heading-title,
+.elementor-widget .elementor-button,
+.elementor-widget p,
+.elementor-widget li,
+.elementor-widget a,
+.elementor-widget span {
+	font-family: var(--hec-font-base);
+}
+
+/* Preservar la fuente de los iconos oficiales de Elementor */
+.elementor-widget .eicon,
+.elementor-widget [class*="eicon-"],
+.elementor-widget .fa,
+.elementor-widget [class^="fa-"] {
+	font-family: inherit;
+}
